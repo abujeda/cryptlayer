@@ -71,3 +71,7 @@ Byte offsets are zero-based. The 34-byte header is authenticated as AES-GCM addi
 Profile 1 uses the exact UTF-8 passphrase without trimming or normalization. PBKDF2-HMAC-SHA-256 with 600,000 iterations produces a 32-byte AES-256-GCM key. Authenticate before releasing plaintext. The output adds exactly 50 bytes. Strip the final .enc suffix for the filename. Names and Drive metadata are outside the authenticated bytes.
 
 [The independent Node test](tests/workflow.test.js) generates the reproducible vector using passphrase `test 🐳`, plaintext `spreadsheet`, salt bytes 00 through 0f and IV bytes 10 through 1b in hex. Run `npm test` to print the full encoded hex. Never use these fixed values in production.
+
+## License
+
+CryptLayer is available under the [MIT License](LICENSE).
