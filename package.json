@@ -1,0 +1,13 @@
+{
+  "name": "cryptlayer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory public",
+    "test": "node --experimental-global-webcrypto --test tests/*.test.js",
+    "browser": "node tests/browser.js"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

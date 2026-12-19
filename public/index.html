@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin" />
+    <title>CryptLayer</title>
+    <meta name="description" content="An extra layer of security for your files." />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="favicon.svg" width="38" height="38" alt="" />
+        CryptLayer
+      </div>
+      <button id="lockSession" class="outline" hidden>Lock session</button>
+      <button id="connect" class="outline" hidden>Connect Drive</button
+      ><span id="mode">Browser encryption</span>
+    </header>
+    <main>
+      <section id="alert" role="alert" hidden></section>
+      <section id="recovery" hidden></section>
+      <article>
+        <div class="copy">
+          <small id="label">FILE SECURITY</small>
+          <h1 id="title">Protect your files</h1>
+          <p id="info" aria-live="polite">Loading configuration…</p>
+          <form id="sessionForm" hidden>
+            <label for="sessionPass">Session passphrase</label>
+            <input
+              id="sessionPass"
+              type="password"
+              required
+              autocomplete="off"
+            />
+            <div id="sessionRepeat">
+              <label for="sessionConfirm">Confirm session passphrase</label>
+              <input
+                id="sessionConfirm"
+                type="password"
+                autocomplete="new-password"
+              />
+            </div>
+            <button id="sessionSubmit">Unlock session</button>
+            <button id="resetSession" class="text" type="button" hidden>
+              Reset session
+            </button>
+          </form>
+          <div id="modes" hidden>
+            <fieldset>
+              <legend>Google Drive</legend>
+              <button id="pickDrive">
+                Choose from Drive
+                <span>Encrypt or unlock a file already in Drive.</span>
+              </button>
+              <button id="uploadDrive">
+                Encrypt and upload to Drive
+                <span
+                  >Choose a device file. Only the encrypted copy goes to My
+                  Drive.</span
+                >
+              </button>
+            </fieldset>
+            <fieldset>
+              <legend>This device only</legend>
+              <button id="deviceOnly" class="outline">
+                Choose local file
+                <span>Encrypt or decrypt and download here. No upload.</span>
+              </button>
+            </fieldset>
+          </div>
+          <div id="controls"></div>
+          <form hidden id="form">
+            <label for="pass">Passphrase</label>
+            <input id="pass" type="password" autocomplete="off" required />
+            <div id="repeat">
+              <label for="confirm">Confirm passphrase</label>
+              <input id="confirm" type="password" autocomplete="new-password" />
+            </div>
+            <button id="submit">Encrypt</button>
+            <button type="button" class="text" id="cancel">Cancel</button>
+          </form>
+          <p id="progress" role="status"></p>
+        </div>
+        <svg class="art" viewBox="0 0 300 290" aria-hidden="true">
+          <defs>
+            <pattern
+              id="dots"
+              width="13"
+              height="13"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="3" cy="3" r="1.5" fill="#92baa7" />
+            </pattern>
+          </defs>
+          <circle cx="155" cy="145" r="132" fill="url(#dots)" />
+          <g stroke="#11493c" stroke-width="3" stroke-linejoin="round">
+            <path
+              d="M38 207V85Q38 74 50 74H105L126 95H242Q254 95 254 109V211Z"
+              fill="#83bda4"
+            />
+            <g transform="rotate(10 160 110)">
+              <path d="M100 42H193L223 72V190H100Z" fill="#fffef6" />
+              <path d="M193 42V72H223" fill="#d9e9db" />
+              <path
+                d="M122 91H197M122 107H184M122 123H164"
+                stroke-linecap="round"
+              />
+            </g>
+            <path
+              d="M39 219 27 124Q26 113 38 113H117L135 130H247Q259 130 257 141L246 218Q245 228 233 228H53Q41 228 39 219Z"
+              fill="#166250"
+            />
+            <path
+              d="M177 184V162a25 25 0 0 1 50 0V184"
+              stroke-width="13"
+              fill="none"
+            />
+            <path
+              d="M177 184V162a25 25 0 0 1 50 0V184"
+              stroke="#fffef6"
+              stroke-width="7"
+              fill="none"
+            />
+            <rect
+              x="157"
+              y="174"
+              width="90"
+              height="75"
+              rx="14"
+              fill="#def292"
+            />
+            <circle cx="202" cy="205" r="7" fill="#11493c" />
+            <path d="M202 208V222" stroke-width="6" stroke-linecap="round" />
+          </g>
+        </svg>
+      </article>
+      <input id="upload" type="file" hidden />
+      <input id="local" type="file" hidden />
+      <footer>
+        <span>AES-256-GCM</span><span id="limit"></span
+        ><span>Keys stay in this tab</span>
+      </footer>
+      <details>
+        <summary>How it works</summary>
+        <p>
+          Your session passphrase unlocks this browser’s encrypted settings and
+          any saved Drive authorization. Each file still has its own passphrase.
+          Locking this session leaves any open working copies readable in Drive.
+        </p>
+        <p>
+          Choose a regular file to encrypt or a CryptLayer .enc file to
+          unlock. Use a strong, unique passphrase. There is no password reset.
+          File names remain visible.
+        </p>
+        <p>
+          Drive editing creates a readable copy in Google Drive. Finish saving
+          in the editor, close it and return here to lock the file. Closing this
+          tab leaves the copy readable. Reconnect to recover it.
+        </p>
+        <p>
+          Encrypt and upload creates a new .enc file at the top of My Drive.
+          Your original stays on this device.
+        </p>
+        <p>
+          Local mode creates downloads. You manage the originals and downloaded
+          copies yourself.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

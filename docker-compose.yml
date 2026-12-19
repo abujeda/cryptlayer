@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    volumes:
+      - ./public/config.json:/usr/share/nginx/html/config.json:ro
+    ports:
+      - "127.0.0.1:${PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 2s
+      timeout: 2s
+      retries: 10

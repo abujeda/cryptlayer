@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: #f5f6ef;
+  color: #143d34;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+header,
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 28px;
+}
+header,
+.brand,
+footer,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  height: 104px;
+  justify-content: space-between;
+}
+.brand {
+  font-weight: 750;
+  font-size: 23px;
+  letter-spacing: -1px;
+  margin-right: auto;
+}
+#mode,
+small,
+footer,
+summary {
+  font-size: 14px;
+  font-weight: 600;
+}
+#mode {
+  color: #396857;
+}
+article {
+  background: #fffef9;
+  border: 1px solid #d5dfd4;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6%;
+  gap: 3%;
+  min-height: 410px;
+  box-shadow: 0 10px 24px #204a3507;
+}
+.copy {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.art {
+  width: 37%;
+}
+small {
+  letter-spacing: 2px;
+  color: #36775f;
+  font-size: 12px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+}
+p {
+  color: #4d635c;
+  max-width: 64ch;
+}
+#info {
+  font-size: 17px;
+  margin: 18px 0 24px;
+}
+button,
+a {
+  display: inline-block;
+  background: #115849;
+  color: white;
+  font: 600 15px system-ui;
+  padding: 14px 20px;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  text-decoration: none;
+  margin: 4px 8px 4px 0;
+}
+button:hover,
+a:hover {
+  filter: brightness(0.88);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.outline {
+  color: #115849;
+  background: transparent;
+  border: 1px solid #93afa4;
+}
+.text {
+  background: transparent;
+  color: #185c4c;
+  text-decoration: underline;
+}
+.danger {
+  background: #993c26;
+}
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+input {
+  display: block;
+  width: 100%;
+  margin: 5px 0 15px;
+  padding: 12px;
+  font-size: 18px;
+  border: 1px solid #91aa9e;
+  border-radius: 8px;
+}
+footer {
+  justify-content: space-between;
+  padding: 22px 4px;
+  color: #597169;
+  border-bottom: 1px solid #d5dfd4;
+}
+details {
+  padding: 18px 4px;
+}
+summary {
+  cursor: pointer;
+}
+section {
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #fff0ce;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+#alert {
+  color: #822f1a;
+  background: #ffe6db;
+}
+.row span {
+  margin-right: auto;
+  min-width: 0;
+}
+.row button {
+  padding: 9px 13px;
+  margin: 3px 0;
+}
+#progress:empty {
+  margin: 0;
+}
+@media (max-width: 680px) {
+  header,
+  main {
+    padding: 0 16px;
+  }
+  header {
+    height: 82px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 5px;
+  }
+  #mode {
+    display: none;
+  }
+  .art {
+    width: 140px;
+  }
+  article {
+    align-items: start;
+    flex-direction: column-reverse;
+    padding: 26px;
+  }
+  .copy {
+    width: 100%;
+  }
+  footer {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  header button {
+    padding: 10px;
+    margin: 0;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+}
+#info:empty {
+  display: none;
+}
+#modes fieldset {
+  margin: 22px 0 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+#modes legend {
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+#modes button {
+  width: 100%;
+  margin: 8px 0 0;
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 16px;
+}
+#modes button span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+#modes button:hover {
+  filter: brightness(1.13);
+}
+#modes .outline:hover {
+  background: #e5eee7;
+  filter: none;
+}
+@media (max-width: 680px) {
+  article:has(#modes:not([hidden])) .art {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  header:has(#lockSession:not([hidden])) {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 16px;
+    gap: 6px;
+  }
+  header:has(#lockSession:not([hidden])) .brand {
+    flex-basis: 100%;
+  }
+  header:has(#lockSession:not([hidden])) button {
+    padding: 8px 12px;
+  }
+  article:has(#sessionForm:not([hidden])) .art {
+    display: none;
+  }
+}
